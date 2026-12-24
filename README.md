@@ -157,6 +157,12 @@ export const FILTERS = {
 
 Leave any list empty (`[]`) to skip that filter.
 
+Run `npm run preview` to try your filters before connecting Slack. It shows the
+match count and up to 10 examples from a free sample of 500 US jobs from
+The [Jobs API](https://thejobsapi.com/), refreshed daily at midnight UTC.
+The sample covers employers outside your company list. Your filters run locally.
+You don't need a key, and the preview skips Slack and `jobs.db` entirely.
+
 ---
 
 ## What the Slack notification looks like

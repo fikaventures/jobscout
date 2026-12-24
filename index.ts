@@ -7,6 +7,7 @@
 
 import Database from "better-sqlite3";
 import path from "path";
+import { preview } from "./preview";
 import { fetchGreenhouseJobs } from "./scrapers/greenhouse";
 import { fetchLeverJobs } from "./scrapers/lever";
 import { fetchAshbyJobs } from "./scrapers/ashby";
@@ -72,7 +73,7 @@ export interface Job {
 // ============================================================
 
 const DB_PATH = path.join(process.cwd(), "jobs.db");
-const db = new Database(DB_PATH);
+let db: Database.Database;
 
 function initDb(): void {
   db.exec(`
@@ -258,5 +259,13 @@ async function run(): Promise<void> {
 // ENTRY POINT
 // ============================================================
 
-initDb();
-run().catch(console.error);
+if (process.argv[2] === "--preview") {
+  preview(matchesFilters).catch((error) => {
+    console.error(error);
+    process.exitCode = 1;
+  });
+} else {
+  db = new Database(DB_PATH);
+  initDb();
+  run().catch(console.error);
+}
